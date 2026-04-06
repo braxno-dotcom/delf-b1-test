@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="34VX6lV4x60CF_NLdShAchQK_4lColarKAHrJftseoA" />
+<title>DELF B1 тренажёр — Compréhension écrite с переводом на русский | Подготовка к DELF</title>
+<meta name="description" content="DELF B1 compréhension écrite: бесплатный тренажёр с русским переводом. Тексты и вопросы как на экзамене. Подготовка к DELF B1 для русскоязычных. Exercices DELF B1 gratuits avec traduction russe.">
+<meta property="og:title" content="DELF B1 тренажёр — compréhension écrite с переводом на русский">
+<meta property="og:description" content="Бесплатная подготовка к DELF B1. Тексты на французском с вопросами и русским переводом.">
+<meta property="og:type" content="website">
+<meta name="keywords" content="DELF B1, DELF B1 тест, DELF B1 compréhension écrite, DELF B1 на русском, подготовка DELF B1, DELF B1 exercices, DELF B1 preparation, DELF B1 русский перевод, экзамен DELF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇫🇷</text></svg>">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f0f8; color: #2c2c2c; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #4a148c, #7b1fa2); color: white; padding: 28px 20px 22px; text-align: center; }
+  header h1 { font-size: 1.8em; font-weight: 600; }
+  header p { margin-top: 6px; opacity: 0.9; font-size: 0.95em; }
+  .container { max-width: 750px; margin: 0 auto; padding: 20px 20px 40px; }
+  .info-box { background: white; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .info-box h2 { font-size: 1.2em; color: #4a148c; margin-bottom: 10px; }
+  .info-box p, .info-box li { font-size: 0.92em; color: #555; line-height: 1.7; }
+  .info-box ul { padding-left: 18px; margin: 8px 0; }
+  .start-btn { display: block; width: 100%; padding: 18px; background: linear-gradient(135deg, #4a148c, #7b1fa2); color: white; border: none; border-radius: 12px; font-size: 1.2em; font-weight: 700; cursor: pointer; margin: 20px 0; transition: transform 0.15s; }
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(74,20,140,0.3); }
+
+  .score-bar { display: none; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; background: white; border-radius: 12px; padding: 14px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 18px; font-size: 0.95em; }
+  .score-item { display: flex; align-items: center; gap: 5px; }
+  .score-item .label { color: #888; }
+  .score-item .value { font-weight: 700; color: #4a148c; }
+  .reset-btn { padding: 6px 14px; background: #f3e5f5; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85em; color: #555; }
+  .reset-btn:hover { background: #e1bee7; }
+
+  .progress-wrap { height: 6px; background: #d1d5db; border-radius: 3px; margin-bottom: 18px; overflow: hidden; display: none; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #4a148c, #7b1fa2); border-radius: 3px; transition: width 0.4s; width: 0%; }
+
+  .quiz-card { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); display: none; transition: background-color 0.3s; margin-bottom: 20px; }
+  .quiz-card.visible { display: block; }
+  .quiz-card.flash-correct { background-color: #e8f5e9; }
+  .quiz-card.flash-wrong { background-color: #fde8e8; }
+
+  .text-block { background: #faf5ff; border-left: 4px solid #7b1fa2; padding: 20px; border-radius: 0 10px 10px 0; margin-bottom: 20px; font-size: 0.95em; line-height: 1.8; color: #333; }
+  .text-ru { display: none; background: #f5f0ff; border-left: 4px solid #ce93d8; padding: 16px 20px; border-radius: 0 10px 10px 0; margin-top: 10px; font-size: 0.9em; line-height: 1.7; color: #666; font-style: italic; }
+  .show-ru .text-ru { display: block; }
+  .text-label { font-size: 0.75em; color: #9c27b0; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
+  .text-source { font-size: 0.8em; color: #999; margin-top: 8px; font-style: italic; }
+
+  .q-number { font-size: 0.8em; color: #7b1fa2; font-weight: 700; margin-bottom: 6px; }
+  .q-text { font-size: 1.1em; font-weight: 600; color: #4a148c; margin-bottom: 4px; line-height: 1.4; }
+  .q-ru { font-size: 0.9em; color: #888; font-style: italic; margin-bottom: 16px; display: none; }
+  .show-ru .q-ru { display: block; }
+
+  .answers { display: flex; flex-direction: column; gap: 10px; }
+  .ans-btn { padding: 14px 20px; text-align: left; border: 2px solid #ce93d8; background: white; border-radius: 10px; cursor: pointer; font-size: 1em; font-weight: 500; color: #2c2c2c; transition: all 0.15s; position: relative; }
+  .ans-btn:hover:not(.disabled) { border-color: #7b1fa2; background: #f3e5f5; }
+  .ans-btn.correct { border-color: #38a169; background: #e8f5e9; color: #22653a; }
+  .ans-btn.wrong { border-color: #e53e3e; background: #fde8e8; color: #9b2c2c; }
+  .ans-btn.disabled { cursor: default; opacity: 0.6; }
+  .ans-btn .ru-opt { display: none; font-size: 0.85em; color: #888; font-style: italic; margin-top: 2px; }
+  .show-ru .ans-btn .ru-opt { display: block; }
+
+  .question-block { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+  .question-block:last-child { border-bottom: none; }
+
+  .feedback { margin-top: 12px; padding: 12px 16px; border-radius: 10px; font-size: 0.9em; line-height: 1.5; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: #e8f5e9; color: #22653a; border: 1px solid #b2e5c5; }
+  .feedback.wrong-fb { background: #fde8e8; color: #9b2c2c; border: 1px solid #f5b8b8; }
+
+  .continue-btn { margin-top: 20px; padding: 14px 36px; background: linear-gradient(135deg, #4a148c, #7b1fa2); color: white; border: none; border-radius: 10px; font-size: 1.05em; font-weight: 600; cursor: pointer; display: none; }
+  .continue-btn.show { display: inline-block; }
+  .continue-btn:hover { transform: translateY(-1px); }
+
+  .float-translate { position: fixed; bottom: 25px; right: 25px; z-index: 999; background: #7b1fa2; color: #fff; border: none; border-radius: 50px; padding: 14px 22px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 25px rgba(123,31,162,0.4); transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+  .float-translate:hover { transform: translateY(-3px); }
+  .float-translate.active { background: #c62828; }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.3em; }
+    .quiz-card { padding: 20px 16px; }
+    .q-text { font-size: 1em; }
+    .text-block { padding: 14px; font-size: 0.9em; }
+    .ans-btn { padding: 12px 14px; font-size: 0.95em; }
+    .container { padding: 14px 12px 40px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🇫🇷 DELF B1 — Compréhension écrite</h1>
+  <p>Тренажёр понимания текста — с переводом на русский</p>
+</header>
+<div class="container">
+  <div id="landing">
+    <div class="info-box">
+      <h2>Что такое DELF B1?</h2>
+      <p><strong>DELF B1</strong> (Diplôme d'Études en Langue Française) — международный экзамен, подтверждающий уровень B1 французского языка. Обязателен для получения гражданства Франции и многих рабочих виз.</p>
+      <ul>
+        <li><strong>4 части</strong>: аудирование, чтение, письмо, говорение</li>
+        <li>Каждая часть — <strong>25 баллов</strong>, всего 100</li>
+        <li>Для сдачи нужно <strong>минимум 50/100</strong> и не менее 5/25 за каждую часть</li>
+        <li>Стоимость — около <strong>€100–130</strong></li>
+      </ul>
+      <p style="margin-top:10px;">Этот тренажёр покрывает часть <strong>Compréhension écrite</strong> (понимание текста) — чтение текстов и ответы на вопросы.</p>
+    </div>
+    <a href="#" class="start-btn" onclick="startQuiz();return false;">🧠 Начать тренировку</a>
+    <div class="info-box">
+      <h2>Формат Compréhension écrite B1</h2>
+      <ul>
+        <li><strong>35 минут</strong> на выполнение</li>
+        <li><strong>2-3 текста</strong> (объявления, статьи, письма, инструкции)</li>
+        <li>К каждому тексту — <strong>5-8 вопросов</strong> с вариантами ответов</li>
+        <li>Темы: повседневная жизнь, работа, путешествия, здоровье, экология, культура</li>
+      </ul>
+    </div>
+    <div class="info-box">
+      <h2>Préparation DELF B1 gratuite — compréhension écrite</h2>
+      <p>Exercices gratuits de compréhension écrite DELF B1 avec traduction en russe. Textes et questions au format de l'examen officiel. Idéal pour les russophones préparant le DELF B1 en France.</p>
+    </div>
+  </div>
+
+  <div class="score-bar" id="scoreBar">
+    <div class="score-item"><span style="font-size:1.2em;">🔥</span> <span class="label">Серия:</span> <span class="value" id="streak">0</span></div>
+    <div class="score-item"><span class="label">Верно:</span> <span class="value" id="correctCount">0</span> / <span class="value" id="totalCount">0</span></div>
+    <div class="score-item"><span class="label">Точность:</span> <span class="value" id="pct">0%</span></div>
+    <button class="reset-btn" onclick="resetScore()">Сбросить</button>
+    <button class="reset-btn" onclick="backToLanding()">← Назад</button>
+  </div>
+  <div class="progress-wrap" id="progressWrap"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="quiz-card" id="quizCard" style="text-align:center;"></div>
+</div>
+
+<button class="float-translate" id="floatLang" onclick="toggleRu()">
+  <span style="font-size:18px;">🌐</span>
+  <span id="floatLabel">Перевод RU</span>
+</button>
+
+<script>
+const texts = [
+  {
+    title: "Annonce : Cours de cuisine",
+    text: "L'association « Les Saveurs du Monde » propose des cours de cuisine internationale tous les samedis de 10h à 13h au centre culturel de Belleville. Les cours sont ouverts à tous les niveaux. Le tarif est de 15 € par séance, matériel et ingrédients inclus. Inscription obligatoire avant le mercredi précédent. Pour plus d'informations, contactez Marie au 01 45 67 89 00 ou par e-mail : saveurs@belleville.fr. Places limitées à 12 personnes par cours.",
+    textRu: "Ассоциация «Вкусы мира» предлагает курсы международной кухни каждую субботу с 10 до 13 часов в культурном центре Бельвиля. Курсы открыты для всех уровней. Стоимость — 15 € за занятие, материалы и ингредиенты включены. Обязательная запись до среды предшествующей недели. Для информации: Мари, тел. 01 45 67 89 00 или email: saveurs@belleville.fr. Количество мест ограничено — 12 человек.",
+    source: "Type : annonce associative",
+    questions: [
+      {q:"Quand ont lieu les cours de cuisine ?",ru:"Когда проходят курсы кулинарии?",opts:[["Tous les jours","Каждый день"],["Tous les samedis","Каждую субботу"],["Tous les mercredis","Каждую среду"],["Le week-end entier","Все выходные"]],correct:1},
+      {q:"Combien coûte une séance ?",ru:"Сколько стоит одно занятие?",opts:[["10 €","10 €"],["12 €","12 €"],["15 €","15 €"],["20 €","20 €"]],correct:2},
+      {q:"Que comprend le tarif ?",ru:"Что включено в стоимость?",opts:[["Seulement le cours","Только курс"],["Le cours et les ingrédients","Курс и ингредиенты"],["Le transport","Транспорт"],["Le déjeuner","Обед"]],correct:1},
+      {q:"Quand faut-il s'inscrire au plus tard ?",ru:"До какого дня нужно записаться?",opts:[["Le lundi","Понедельник"],["Le mardi","Вторник"],["Le mercredi","Среда"],["Le vendredi","Пятница"]],correct:2},
+      {q:"Combien de personnes maximum par cours ?",ru:"Максимальное количество участников?",opts:[["8","8"],["10","10"],["12","12"],["15","15"]],correct:2},
+    ]
+  },
+  {
+    title: "Article : Le télétravail en France",
+    text: "Depuis la pandémie de 2020, le télétravail s'est largement développé en France. Selon une étude récente, 35 % des salariés français travaillent régulièrement depuis chez eux, au moins un jour par semaine. Les avantages sont nombreux : moins de temps de transport, meilleure concentration, et un équilibre vie professionnelle-vie personnelle amélioré. Cependant, certains employés se plaignent de l'isolement social et de la difficulté à séparer le travail de la vie privée. Les entreprises doivent fournir le matériel nécessaire et respecter le droit à la déconnexion. La loi française impose aux employeurs de négocier les conditions du télétravail avec les représentants du personnel.",
+    textRu: "С пандемии 2020 года удалённая работа широко распространилась во Франции. По данным недавнего исследования, 35% французских работников регулярно работают из дома, минимум один день в неделю. Преимуществ много: меньше времени на дорогу, лучшая концентрация, улучшенный баланс работы и личной жизни. Однако некоторые сотрудники жалуются на социальную изоляцию и трудности с разделением работы и личной жизни. Компании обязаны предоставлять необходимое оборудование и соблюдать право на отключение. Французское законодательство обязывает работодателей согласовывать условия удалённой работы с представителями персонала.",
+    source: "Type : article de presse",
+    questions: [
+      {q:"Quel pourcentage de salariés français télétravaillent régulièrement ?",ru:"Какой процент французских работников регулярно работает удалённо?",opts:[["25 %","25%"],["30 %","30%"],["35 %","35%"],["40 %","40%"]],correct:2},
+      {q:"Quel avantage du télétravail est mentionné ?",ru:"Какое преимущество удалённой работы упоминается?",opts:[["Un salaire plus élevé","Более высокая зарплата"],["Moins de temps de transport","Меньше времени на дорогу"],["Plus de vacances","Больше отпуска"],["Des collègues plus sympas","Более приятные коллеги"]],correct:1},
+      {q:"De quoi se plaignent certains employés ?",ru:"На что жалуются некоторые сотрудники?",opts:[["Le salaire","Зарплату"],["Les horaires","Расписание"],["L'isolement social","Социальную изоляцию"],["Le matériel","Оборудование"]],correct:2},
+      {q:"Que doivent fournir les entreprises ?",ru:"Что обязаны предоставлять компании?",opts:[["Un bureau à domicile","Домашний офис"],["Le matériel nécessaire","Необходимое оборудование"],["Un abonnement internet","Интернет-подписку"],["Un véhicule","Автомобиль"]],correct:1},
+      {q:"Qu'impose la loi française aux employeurs ?",ru:"Что обязывает французский закон работодателей делать?",opts:[["Payer le transport","Оплачивать проезд"],["Donner des primes","Выдавать премии"],["Négocier les conditions avec le personnel","Согласовывать условия с персоналом"],["Offrir le déjeuner","Предлагать обед"]],correct:2},
+    ]
+  },
+  {
+    title: "E-mail : Invitation",
+    text: "Objet : Fête d'anniversaire de Sophie\n\nSalut !\n\nJe t'écris pour t'inviter à la fête d'anniversaire de Sophie, le samedi 22 mars à partir de 19h. Ça se passe chez moi, au 15 rue des Lilas, appartement 3B. Tu peux amener quelqu'un si tu veux. Pour le dîner, chacun apporte un plat à partager — Sophie adore la cuisine asiatique, si ça peut t'inspirer ! N'oublie pas de me confirmer avant jeudi pour que je puisse organiser les places. Si tu as besoin d'indications pour venir, n'hésite pas à m'appeler.\n\nÀ bientôt !\nLucie",
+    textRu: "Тема: Вечеринка по случаю дня рождения Софи\n\nПривет!\n\nПишу, чтобы пригласить тебя на вечеринку по случаю дня рождения Софи, в субботу 22 марта с 19 часов. Будет у меня дома, по адресу: 15 rue des Lilas, квартира 3B. Можешь привести кого-нибудь, если хочешь. На ужин каждый приносит блюдо, чтобы поделиться — Софи обожает азиатскую кухню, если это тебя вдохновит! Не забудь подтвердить до четверга, чтобы я могла организовать места. Если нужны указания, как добраться — звони.\n\nДо скорого!\nЛюси",
+    source: "Type : e-mail amical",
+    questions: [
+      {q:"Quel est l'événement ?",ru:"Какое событие?",opts:[["Un mariage","Свадьба"],["Un anniversaire","День рождения"],["Un départ en retraite","Выход на пенсию"],["Une pendaison de crémaillère","Новоселье"]],correct:1},
+      {q:"À quelle heure commence la fête ?",ru:"Во сколько начинается вечеринка?",opts:[["18h","18:00"],["19h","19:00"],["20h","20:00"],["21h","21:00"]],correct:1},
+      {q:"Que doit apporter chaque invité ?",ru:"Что должен принести каждый гость?",opts:[["Un cadeau","Подарок"],["Une boisson","Напиток"],["Un plat à partager","Блюдо для общего стола"],["De l'argent","Деньги"]],correct:2},
+      {q:"Quelle cuisine aime Sophie ?",ru:"Какую кухню любит Софи?",opts:[["Française","Французскую"],["Italienne","Итальянскую"],["Asiatique","Азиатскую"],["Mexicaine","Мексиканскую"]],correct:2},
+      {q:"Avant quel jour faut-il confirmer ?",ru:"До какого дня нужно подтвердить?",opts:[["Mercredi","Среда"],["Jeudi","Четверг"],["Vendredi","Пятница"],["Samedi","Суббота"]],correct:1},
+    ]
+  },
+  {
+    title: "Article : Les transports à vélo",
+    text: "De plus en plus de villes françaises investissent dans les pistes cyclables. Paris a triplé son réseau de voies réservées aux vélos depuis 2019. Lyon, Bordeaux et Strasbourg figurent parmi les villes les plus « vélo-friendly » de France. Les raisons de ce développement sont multiples : réduction de la pollution, amélioration de la santé publique, et diminution des embouteillages. Le gouvernement propose une aide de 200 € pour l'achat d'un vélo électrique pour les ménages modestes. Malgré ces progrès, des problèmes persistent : vol de vélos, manque de stationnement sécurisé, et cohabitation difficile avec les voitures et les piétons.",
+    textRu: "Всё больше французских городов инвестируют в велодорожки. Париж утроил свою сеть велодорожек с 2019 года. Лион, Бордо и Страсбург входят в число самых «велодружелюбных» городов Франции. Причин такого развития множество: снижение загрязнения, улучшение общественного здоровья и уменьшение пробок. Правительство предлагает субсидию в 200 € на покупку электровелосипеда для малообеспеченных семей. Несмотря на прогресс, проблемы сохраняются: кражи велосипедов, нехватка безопасных парковок и сложное сосуществование с автомобилями и пешеходами.",
+    source: "Type : article de presse",
+    questions: [
+      {q:"Qu'a fait Paris depuis 2019 ?",ru:"Что сделал Париж с 2019 года?",opts:[["Réduit les pistes cyclables","Сократил велодорожки"],["Triplé son réseau cyclable","Утроил сеть велодорожек"],["Interdit les vélos","Запретил велосипеды"],["Construit un métro","Построил метро"]],correct:1},
+      {q:"Quelle aide propose le gouvernement ?",ru:"Какую помощь предлагает правительство?",opts:[["Un vélo gratuit","Бесплатный велосипед"],["200 € pour un vélo électrique","200 € на электровелосипед"],["Un abonnement transport","Проездной"],["500 € pour une voiture","500 € на машину"]],correct:1},
+      {q:"Quel problème persiste ?",ru:"Какая проблема сохраняется?",opts:[["Trop de pistes cyclables","Слишком много велодорожек"],["Le vol de vélos","Кражи велосипедов"],["Les vélos sont trop chers","Велосипеды слишком дорогие"],["Il n'y a pas assez de vélos","Не хватает велосипедов"]],correct:1},
+      {q:"Quelles villes sont mentionnées comme « vélo-friendly » ?",ru:"Какие города упоминаются как «велодружелюбные»?",opts:[["Marseille, Toulouse, Nice","Марсель, Тулуза, Ницца"],["Lyon, Bordeaux, Strasbourg","Лион, Бордо, Страсбург"],["Lille, Nantes, Rennes","Лилль, Нант, Ренн"],["Paris, Montpellier, Grenoble","Париж, Монпелье, Гренобль"]],correct:1},
+      {q:"Pourquoi les villes développent les pistes cyclables ?",ru:"Почему города развивают велодорожки?",opts:[["Pour le tourisme","Для туризма"],["Pour réduire la pollution et les embouteillages","Для снижения загрязнения и пробок"],["Pour économiser de l'argent","Для экономии денег"],["Par obligation européenne","По обязательству ЕС"]],correct:1},
+    ]
+  },
+  {
+    title: "Notice : Règlement de la bibliothèque",
+    text: "Bibliothèque municipale — Règles d'utilisation\n\n• L'inscription est gratuite pour tous les habitants de la commune. Présentez une pièce d'identité et un justificatif de domicile.\n• Vous pouvez emprunter jusqu'à 5 livres et 3 DVD pour une durée de 3 semaines.\n• Le retard est facturé 0,50 € par jour et par document.\n• Les documents perdus ou endommagés doivent être remplacés ou remboursés.\n• L'utilisation des ordinateurs est limitée à 1 heure par jour. Réservation recommandée.\n• Le silence est obligatoire dans les salles de lecture.\n• La bibliothèque est ouverte du mardi au samedi, de 9h à 18h. Fermée le dimanche et le lundi.",
+    textRu: "Муниципальная библиотека — Правила пользования\n\n• Регистрация бесплатна для всех жителей коммуны. Предъявите удостоверение личности и подтверждение проживания.\n• Можно взять до 5 книг и 3 DVD сроком на 3 недели.\n• За задержку — 0,50 € в день за каждый документ.\n• Утерянные или повреждённые документы необходимо заменить или возместить.\n• Использование компьютеров — максимум 1 час в день. Рекомендуется бронирование.\n• В читальных залах обязательна тишина.\n• Библиотека открыта со вторника по субботу, с 9 до 18. Закрыта в воскресенье и понедельник.",
+    source: "Type : notice / règlement",
+    questions: [
+      {q:"L'inscription à la bibliothèque est :",ru:"Запись в библиотеку:",opts:[["Payante (5 €)","Платная (5 €)"],["Gratuite","Бесплатная"],["Réservée aux étudiants","Только для студентов"],["Payante (10 €)","Платная (10 €)"]],correct:1},
+      {q:"Combien de livres peut-on emprunter ?",ru:"Сколько книг можно взять?",opts:[["3","3"],["5","5"],["7","7"],["10","10"]],correct:1},
+      {q:"Quelle est la durée de l'emprunt ?",ru:"На какой срок выдаются книги?",opts:[["1 semaine","1 неделя"],["2 semaines","2 недели"],["3 semaines","3 недели"],["1 mois","1 месяц"]],correct:2},
+      {q:"Combien coûte le retard par jour ?",ru:"Сколько стоит задержка за день?",opts:[["0,20 €","0,20 €"],["0,50 €","0,50 €"],["1 €","1 €"],["2 €","2 €"]],correct:1},
+      {q:"Quand la bibliothèque est-elle fermée ?",ru:"Когда библиотека закрыта?",opts:[["Samedi et dimanche","Суббота и воскресенье"],["Dimanche et lundi","Воскресенье и понедельник"],["Lundi et mardi","Понедельник и вторник"],["Mercredi et jeudi","Среда и четверг"]],correct:1},
+    ]
+  },
+];
+
+let tIdx=0, qIdx=0, answered=false;
+let score={correct:0,total:0,streak:0,maxStreak:0};
+
+function startQuiz(){
+  document.getElementById("landing").style.display="none";
+  document.getElementById("scoreBar").style.display="flex";
+  document.getElementById("progressWrap").style.display="block";
+  loadScore(); tIdx=0; showText();
+}
+function backToLanding(){
+  document.getElementById("landing").style.display="block";
+  document.getElementById("scoreBar").style.display="none";
+  document.getElementById("progressWrap").style.display="none";
+  document.getElementById("quizCard").classList.remove("visible");
+}
+
+function showText(){
+  if(tIdx>=texts.length){tIdx=0;}
+  qIdx=0; showTextAndQuestion();
+}
+
+function showTextAndQuestion(){
+  const t=texts[tIdx], card=document.getElementById("quizCard");
+  card.classList.add("visible");
+  card.classList.remove("flash-correct","flash-wrong");
+  const q=t.questions[qIdx];
+  answered=false;
+
+  let html=`<div class="text-label">${t.title}</div>`;
+  html+=`<div class="text-block">${t.text.replace(/\n/g,'<br>')}</div>`;
+  html+=`<div class="text-ru">${t.textRu.replace(/\n/g,'<br>')}</div>`;
+  html+=`<div class="text-source">${t.source} — Question ${qIdx+1}/${t.questions.length}</div>`;
+  html+=`<div style="margin-top:24px;text-align:left;">`;
+  html+=`<div class="q-text">${q.q}</div>`;
+  html+=`<div class="q-ru">${q.ru}</div>`;
+  html+=`<div class="answers" id="answers">`;
+  q.opts.forEach((o,i)=>{
+    html+=`<button class="ans-btn" data-i="${i}" onclick="pick(this,${tIdx},${qIdx})"><span class="key-hint">${i+1}</span>${o[0]}<span class="ru-opt">${o[1]}</span></button>`;
+  });
+  html+=`</div>`;
+  html+=`<div class="feedback" id="feedback"></div>`;
+  html+=`</div>`;
+  html+=`<button class="continue-btn" id="continueBtn" onclick="nextQ()">Далее →</button>`;
+  card.innerHTML=html;
+  updProgress(); updScore();
+}
+
+function pick(btn,ti,qi){
+  if(answered)return; answered=true;
+  const q=texts[ti].questions[qi], idx=parseInt(btn.dataset.i), ok=idx===q.correct;
+  const card=document.getElementById("quizCard");
+  document.querySelectorAll(".ans-btn").forEach(b=>{b.classList.add("disabled");if(parseInt(b.dataset.i)===q.correct)b.classList.add("correct");});
+  if(ok){btn.classList.add("correct");card.classList.add("flash-correct");score.correct++;score.streak++;if(score.streak>score.maxStreak)score.maxStreak=score.streak;}
+  else{btn.classList.add("wrong");card.classList.add("flash-wrong");score.streak=0;}
+  const fb=document.getElementById("feedback");
+  fb.className="feedback show "+(ok?"correct-fb":"wrong-fb");
+  fb.innerHTML=`<strong>${ok?"Correct ! ✓":"Incorrect ✗"}</strong>${q.opts[q.correct][0]} — ${q.opts[q.correct][1]}`;
+  score.total++;saveScore();updScore();
+  document.getElementById("continueBtn").classList.add("show");
+}
+
+function nextQ(){
+  qIdx++;
+  if(qIdx>=texts[tIdx].questions.length){tIdx++;qIdx=0;}
+  if(tIdx>=texts.length)tIdx=0;
+  showTextAndQuestion();
+}
+
+function updScore(){document.getElementById("streak").textContent=score.streak;document.getElementById("correctCount").textContent=score.correct;document.getElementById("totalCount").textContent=score.total;document.getElementById("pct").textContent=(score.total?Math.round(score.correct/score.total*100):0)+"%";}
+function updProgress(){const total=texts.reduce((s,t)=>s+t.questions.length,0);const done=texts.slice(0,tIdx).reduce((s,t)=>s+t.questions.length,0)+qIdx;document.getElementById("progressFill").style.width=Math.round(done/total*100)+"%";}
+function resetScore(){score={correct:0,total:0,streak:0,maxStreak:0};saveScore();updScore();tIdx=0;qIdx=0;showTextAndQuestion();}
+function saveScore(){try{localStorage.setItem("delf-b1",JSON.stringify(score));}catch(e){}}
+function loadScore(){try{const s=JSON.parse(localStorage.getItem("delf-b1"));if(s)score=s;}catch(e){}}
+
+let showRuFlag=false;
+function toggleRu(){showRuFlag=!showRuFlag;document.body.classList.toggle("show-ru",showRuFlag);document.getElementById("floatLang").classList.toggle("active",showRuFlag);document.getElementById("floatLabel").textContent=showRuFlag?"Скрыть RU":"Перевод RU";}
+
+document.addEventListener("keydown",e=>{
+  if(answered){if(e.key==="Enter"||e.key===" "){e.preventDefault();nextQ();}return;}
+  const m={"1":0,"2":1,"3":2,"4":3};
+  if(m[e.key]!==undefined){const bs=document.querySelectorAll(".ans-btn");if(bs[m[e.key]])bs[m[e.key]].click();}
+});
+</script>
+</body>
+</html>
